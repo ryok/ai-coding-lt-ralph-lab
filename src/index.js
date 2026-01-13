@@ -82,7 +82,12 @@ app.delete('/todos/:id', (req, res) => {
   res.status(204).send();
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Todo API server running on http://localhost:${PORT}`);
-});
+// Start server only when run directly
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Todo API server running on http://localhost:${PORT}`);
+  });
+}
+
+// Export for testing
+module.exports = { app, resetTodos: () => { todos = []; nextId = 1; } };
